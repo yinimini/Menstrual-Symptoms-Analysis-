@@ -35,7 +35,7 @@ class DataProcessor:
 
     def flatten_user_patterns_data(
         self,
-        df: pd.DataFrame
+        data: pd.DataFrame
     ) -> pd.DataFrame:
         """
         Parse and flatten JSON-encoded user pattern data.
@@ -45,22 +45,23 @@ class DataProcessor:
         them with the original columns excluding 'data'.
 
         Args:
-            df (pd.DataFrame): The DataFrame containing the JSON-encoded user pattern data.
+            data (pd.DataFrame): The DataFrame containing the JSON-encoded user pattern data.
 
         Returns:
             pd.DataFrame: The flattened DataFrame containing user pattern data.
+            It has cycles ids, symptoms as category and DrawingPain as subcategory.
         """
-        df['data'] = df["data"].apply(json.loads)
+        data['data'] = data["data"].apply(json.loads)
 
-        df_user_patterns = pd.concat(
+        data = pd.concat(
             [
-                df.drop(columns=["data"]),
-                pd.json_normalize(df['data'])
+                data.drop(columns=["data"]),
+                pd.json_normalize(data['data'])
             ],
             axis=1
         )
 
-        return df_user_patterns
+        return data
 
 
 if __name__ == "__main__":
