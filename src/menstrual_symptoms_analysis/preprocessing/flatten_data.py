@@ -65,7 +65,7 @@ class DataProcessor:
 
         return data
 
-    def explore_symptoms_data(self) -> pd.DataFrame:
+    def extract_symptoms_data(self) -> pd.DataFrame:
         """
         Filter unlogged symptoms and join notes to symptom records by date.
 
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     data = read_json()
     processor = DataProcessor(data)
     user_patterns = processor.flatten_user_patterns_data()
-    symptoms = processor.explore_symptoms_data()
+    symptoms = processor.extract_symptoms_data()
     output_dir = Path(__file__).resolve().parents[3] / "processed_data"
 
     user_patterns_path = output_dir / "user_patterns_flattened.csv"
