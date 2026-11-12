@@ -1,4 +1,6 @@
-from extraction.json_reader import read_json
+from pathlib import Path
+
+from ..extraction.json_reader import read_json
 import pandas as pd
 import json
 
@@ -35,7 +37,6 @@ class DataProcessor:
 
     def flatten_user_patterns_data(
         self,
-        data: pd.DataFrame
     ) -> pd.DataFrame:
         """
         Parse and flatten JSON-encoded user pattern data.
@@ -51,18 +52,55 @@ class DataProcessor:
             pd.DataFrame: The flattened DataFrame containing user pattern data.
             It has cycles ids, symptoms as category and DrawingPain as subcategory.
         """
-        data['data'] = data["data"].apply(json.loads)
+        user_patterns = self.extract_dataframe("operationalData", "user_patterns")
+        user_patterns["data"] = user_patterns["data"].apply(json.loads)
 
         data = pd.concat(
             [
-                data.drop(columns=["data"]),
-                pd.json_normalize(data['data'])
+                user_patterns.drop(columns=["data"]),
+                pd.json_normalize(user_patterns["data"])
             ],
             axis=1
         )
 
         return data
 
+    def explore_symptoms_data(self) -> pd.DataFrame:
+        """
+        Filter unlogged symptoms and join notes to symptom records by date.
+
+        Returns:
+            pd.DataFrame: Symptom records joined with note text in a 'notes' column.
+        """
+        df_point_events_manual_v2 = self.extract_dataframe(
+            "operationalData",
+            "point_events_manual_v2"
+        )
+        df_symptoms_cleaned = df_point_events_manual_v2[
+            df_point_events_manual_v2["subcategory"] != "N/A"
+        ]
+        df_notes = self.extract_dataframe("operationalData", "notes")
+
+        print(df_symptoms_cleaned["category"].unique())
+        print(df_symptoms_cleaned["subcategory"].unique())
+
+        return df_symptoms_cleaned.merge(
+            df_notes[["date", "text"]],
+            on="date",
+            how="outer"
+        )
+
 
 if __name__ == "__main__":
     data = read_json()
+    processor = DataProcessor(data)
+    user_patterns = processor.flatten_user_patterns_data()
+    symptoms = processor.explore_symptoms_data()
+    output_dir = Path(__file__).resolve().parents[3] / "processed_data"
+
+    user_patterns_path = output_dir / "user_patterns_flattened.csv"
+    symptoms_path = output_dir / "symptoms_data.csv"
+    user_patterns.to_csv(user_patterns_path, index=False, encoding="utf-8-sig")
+    symptoms.to_csv(symptoms_path, index=False, encoding="utf-8-sig")
+    print(f"Saved {len(user_patterns)} rows to {user_patterns_path}")
+    print(f"Saved {len(symptoms)} rows to {symptoms_path}")
