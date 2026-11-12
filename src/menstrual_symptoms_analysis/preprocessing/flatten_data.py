@@ -238,10 +238,11 @@ if __name__ == "__main__":
     processor = DataProcessor(data)
     symptoms = processor.extract_symptoms_data()
     cycles = processor.extract_cycles_data()
+    
     symptoms = processor.add_cycle_info_to_symptoms(symptoms, cycles)
     cycles = processor.expand_period_intensity(cycles)
-    output_dir = Path(__file__).resolve().parents[3] / "processed_data"
 
+    output_dir = Path(__file__).resolve().parents[3] / "processed_data"
     symptoms_path = output_dir / "symptoms_data.csv"
     cycles_path = output_dir / "cycles_data.csv"
     symptoms.to_csv(symptoms_path, index=False, encoding="utf-8-sig")
