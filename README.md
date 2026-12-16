@@ -26,7 +26,7 @@ In this project I try to find out if the birth controls and menstrual cycles hav
 
 **Top 3 Most Appeared Symptoms from 2022-2026:**
 
-<img src="plots/top_3_symptoms_all_time.png" alt="top_3_symptoms" width="400">
+<img src="plots/top_period_symptoms.png" alt="top_period_symptoms" width="400">
 
 **Cycle and Period Length**
 
@@ -51,4 +51,4 @@ I chose top 12 most common symptoms, this plot tells me stuffs like if I'm nauso
 
 **Top 3 Most Frequent Symptoms per Cycle**
 Correlation Map of the Three Most Common Symptoms Across All Cycles. Red and 1 means this symptom is one of the top 3 in this cycle. Now you see I'm cramping (DrawingPain) almost all the time when I'm on period. 
-<img src="plots/top_3_symptoms_heatmap.png" alt="top_3_symptoms_heatmap" width="900">
+<img src="plots/top_symptoms_by_cycle.png" alt="top_symptoms_by_cycle" width="900">
