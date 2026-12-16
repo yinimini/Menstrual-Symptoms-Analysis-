@@ -2,10 +2,27 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 from menstrual_symptoms_analysis.preprocessing.flatten_data import DataProcessor
 import json
 from menstrual_symptoms_analysis.extraction.json_reader import read_json
 import seaborn as sns
+
+
+def _save_and_show(
+    figure: Figure,
+    output_path: str | Path | None,
+    show: bool,
+) -> None:
+    """Save a plot when a path is provided and optionally display it."""
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path)
+
+    if show:
+        plt.show()
+
 
 def plot_cycle_lengths(
     cycles: pd.DataFrame,
@@ -53,13 +70,7 @@ def plot_cycle_lengths(
         title="Cycle & Period Length Over Time",
     )
 
-    if output_path is not None:
-        path = Path(output_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(path)
-
-    if show:
-        plt.show()
+    _save_and_show(figure, output_path, show)
 
     return axes
 
@@ -112,13 +123,7 @@ def plot_period_intensity_heatmap(
         title="Period Intensity Across Cycles",
     )
 
-    if output_path is not None:
-        path = Path(output_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(path)
-
-    if show:
-        plt.show()
+    _save_and_show(figure, output_path, show)
 
     return axes
 
@@ -168,13 +173,7 @@ def plot_average_period_intensity(
         ["No Data", "Light", "Medium", "Heavy", "Blood Clots"],
     )
 
-    if output_path is not None:
-        path = Path(output_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(path)
-
-    if show:
-        plt.show()
+    _save_and_show(figure, output_path, show)
 
     return axes
 
@@ -238,13 +237,7 @@ def plot_symptom_correlations(
         label.set_horizontalalignment("right")
     figure.tight_layout()
 
-    if output_path is not None:
-        path = Path(output_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(path)
-
-    if show:
-        plt.show()
+    _save_and_show(figure, output_path, show)
 
     return axes
 
@@ -288,13 +281,7 @@ def plot_top_period_symptoms(
     axes.set_title(f"Top {top_n} Most Common Period Symptoms")
     axes.axis("equal")
 
-    if output_path is not None:
-        path = Path(output_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(path)
-
-    if show:
-        plt.show()
+    _save_and_show(figure, output_path, show)
 
     return axes
 
@@ -365,13 +352,7 @@ def plot_top_symptoms_by_cycle(
         label.set_horizontalalignment("right")
     figure.tight_layout()
 
-    if output_path is not None:
-        path = Path(output_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        figure.savefig(path)
-
-    if show:
-        plt.show()
+    _save_and_show(figure, output_path, show)
 
     return axes
 
