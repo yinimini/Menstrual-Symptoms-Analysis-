@@ -231,20 +231,43 @@ class DataProcessor:
         return expanded
 
 
+    def run(
+        self,
+        output_dir: Path | None = None,
+        save: bool = True,
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
+        """
+        Flatten the raw data and optionally save symptoms and cycles as CSV files.
+
+        Args:
+            output_dir (Path | None): Directory where the CSV files are saved.
+                Defaults to the project's processed_data directory.
+            save (bool): Whether to write the CSV files. When False, only the
+                DataFrames are returned.
+
+        Returns:
+            tuple[pd.DataFrame, pd.DataFrame]: The symptoms and cycles DataFrames.
+        """
+        symptoms = self.extract_symptoms_data()
+        cycles = self.extract_cycles_data()
+
+        symptoms = self.add_cycle_info_to_symptoms(symptoms, cycles)
+        cycles = self.expand_period_intensity(cycles)
+
+        if save:
+            if output_dir is None:
+                output_dir = Path(__file__).resolve().parents[3] / "processed_data"
+
+            symptoms_path = output_dir / "symptoms_data.csv"
+            cycles_path = output_dir / "cycles_data.csv"
+            symptoms.to_csv(symptoms_path, index=False, encoding="utf-8-sig")
+            cycles.to_csv(cycles_path, index=False, encoding="utf-8-sig")
+
+            print(f"Saved {len(symptoms)} rows to {symptoms_path}")
+            print(f"Saved {len(cycles)} rows to {cycles_path}")
+
+        return symptoms, cycles
+
+
 if __name__ == "__main__":
-    data = read_json()
-    processor = DataProcessor(data)
-    symptoms = processor.extract_symptoms_data()
-    cycles = processor.extract_cycles_data()
-    
-    symptoms = processor.add_cycle_info_to_symptoms(symptoms, cycles)
-    cycles = processor.expand_period_intensity(cycles)
-
-    output_dir = Path(__file__).resolve().parents[3] / "processed_data"
-    symptoms_path = output_dir / "symptoms_data.csv"
-    cycles_path = output_dir / "cycles_data.csv"
-    symptoms.to_csv(symptoms_path, index=False, encoding="utf-8-sig")
-    cycles.to_csv(cycles_path, index=False, encoding="utf-8-sig")
-
-    print(f"Saved {len(symptoms)} rows to {symptoms_path}")
-    print(f"Saved {len(cycles)} rows to {cycles_path}")
+    DataProcessor(read_json()).run(save=False)
