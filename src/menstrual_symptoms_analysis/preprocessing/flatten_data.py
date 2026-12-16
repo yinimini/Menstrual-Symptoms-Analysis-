@@ -184,9 +184,7 @@ class DataProcessor:
         """
         Expand period intensity day indexes into Day1, Day2, ... columns.
 
-        Missing values between logged intensities are filled with the preceding
-        logged value. Values before the first log and after the last log stay
-        missing; zero is treated as unlogged.
+        Missing values between logged intensities are filled with the preceding logged value. Values before the first log and after the last log stay missing; zero is treated as unlogged.
         """
         if cycles is None:
             cycles = self.extract_cycles_data()
