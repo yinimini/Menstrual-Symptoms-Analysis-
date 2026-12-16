@@ -1,7 +1,9 @@
 # How to run
 **run script**
 
-uv run python script.py
+uv run python -m path_to_script
+
+# Dependencies
 
 **install new package**
 
@@ -11,12 +13,15 @@ uv add seaborn
 
 uv sync
 
+**data**
+Raw personal data and processed data is hidden.
+
 # Menstrual Symptoms Analysis
-I'm just trying to find whether the birth controls and menstrual hormones have been f**king me up and how have they been f-king me up
+In this project I try to find out if the birth controls and menstrual cycles have been fucking me up physically and mentally. 
 
-<u>Tools:</u> python, jupyter notebook, git, github 
+<u>Tools:</u> python, jupyter notebook, git, github, github copilot
 
-<u>Libraries:</u> see requirements.txt
+<u>Libraries:</u> see pyproject.toml
 
 **Top 3 Most Appeared Symptoms from 2022-2026:**
 
