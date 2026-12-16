@@ -24,9 +24,9 @@ In this project I try to find out if the birth controls and menstrual cycles hav
 
 <u>Libraries:</u> see pyproject.toml
 
-**Top 3 Most Appeared Symptoms from 2022-2026:**
+**Top 5 Most Appeared Symptoms from 2022-2026:**
 
-<img src="plots/top_period_symptoms.png" alt="top_period_symptoms" width="400">
+<img src="plots/top_period_symptoms.png" alt="top_period_symptoms" width="500">
 
 **Cycle and Period Length**
 
