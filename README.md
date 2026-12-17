@@ -20,7 +20,7 @@ Raw personal data and processed data is hidden.
 # Menstrual Symptoms Analysis
 In this project I try to find out if the birth controls and menstrual cycles have been fucking me up physically and mentally. 
 
-<u>Tools:</u> python, jupyter notebook, git, github, github copilot
+<u>Tools:</u> python, jupyter notebook, git, github, chonk
 
 <u>Libraries:</u> see pyproject.toml
 
